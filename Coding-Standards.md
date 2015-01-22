@@ -4,7 +4,7 @@ This page describes coding standards which should be followed for any code produ
 All code produced in the lab should be stored in version control. This enables both sharing code with others inside and outside the lab, and helps keep track of changes. The default choice is to use Github. However, if the project is unsuitable for sharing (for example, contains proprietary code), it can be stored in the prg Subversion repository at https://web.engr.oregonstate.edu/svn/prl/development.
 
 ## General Guidelines
-Commit early and commit often. Try to keep commits to a single feature or bugfix. This makes it easier to discover where bugs may have been introduced. Don't worry if it seems like what you're committing is insignificant; commits are free.
+Commit early and commit often. Try to keep commits to a single feature or bugfix. This makes it easier to discover where bugs may have been introduced. Don't worry if it seems like what you're committing is insignificant; commits are free. When committing, make sure to leave meaningful commit messages. "Bug fixes" is not adequate. Explain what the fixes are.
 
 Develop new features on a branch. This helps keep the master branch in a useable state. Once a new feature is working and tested, the development branch can be merged back in.
 
@@ -19,6 +19,23 @@ For non-ROS packages, use your discretion. If the language or framework you're u
 
 # Workspace Layout
 
-# Python
+# Coding
 
-# C/C++
+## General Guidelines
+* Avoid hard coding paths to files into your code. ROS has utilities for locating package resources (e.g. [roslaunch `$(find pkg)`](http://wiki.ros.org/roslaunch/XML#substitution_args)
+* 
+
+## Python
+[REP8](http://www.ros.org/reps/rep-0008.html) lays out general style guidelines for python in ROS, and [PEP8](https://www.python.org/dev/peps/pep-0008/) lays out style guidelines for coding in python. Read them.
+
+A few things to emphasize:
+* Always indent with spaces, four spaces per level. Most text editors let you configure this so you don't have to think about it (including vim, emacs and Sublime Text)
+* NEVER EVER use wildcard imports (`from foo import *`)
+* Wrap lines at 100 characters (80, as recommended in PEP8 is a little short for modern computers)
+* Naming (adapted from PEP8):
+  * Modules: all lowercase (e.g. mymodule.py)
+  * Classes: CamelCase (capitalized first letter, no spaces or underscores, capitalize the first letter of all words)
+  * Functions, class, local variables: all lowercase, words separated with underscores
+  * Constants: all capitals, words separated with underscores
+
+## C/C++
